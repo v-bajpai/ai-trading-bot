@@ -9,37 +9,21 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist+Mono&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="dashboard.css">
 <style>
 .steps{list-style:none;margin:0;padding:0;font-size:15px}
 .steps li{margin-left:calc(var(--i)*34px);width:min(300px,100% - var(--i)*34px);height:66px;display:grid;place-items:center;text-align:center;position:relative;isolation:isolate}
 .steps li::before{content:"";position:absolute;inset:0;z-index:-1;transform:skewX(var(--slant,27.2deg));border:1px solid rgba(124,240,189,.5);background:rgba(10,32,25,.55);margin-top:-1px}
-.steps li:nth-child(3)::before{background:linear-gradient(100deg,rgba(112,211,234,.42),rgba(124,240,189,.42))}
-.tabs{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:14px}
-.tabs button{font:inherit;color:inherit;background:var(--panel);border:0;padding:16px 18px;text-align:left;cursor:pointer}
-.tabs button+button{border-left:1px solid var(--line)}
-.tabs button:hover{background:#10211b}.tabs button[aria-pressed=true]{background:#f3f6f5;color:#0c1a15}
-.tabs button:focus-visible{outline-offset:-4px}
-.case{display:grid;grid-template-columns:1.6fr 1fr}
-.heads{list-style:none;margin:0;padding:12px 28px}
-.heads li{padding:16px 0;display:grid;grid-template-columns:1fr 150px 48px;gap:20px;align-items:center}
-.heads li+li{border-top:1px solid var(--line)}
-.bar{height:8px;border-radius:4px;background:#14261f;position:relative}
-.bar::after{content:"";position:absolute;left:50%;top:-4px;height:16px;width:1px;background:#4c675c}
-.bar i{position:absolute;top:0;bottom:0;border-radius:4px;background:var(--mint)}.bar i.neg{background:var(--red)}
-.heads b{font:14px var(--mono);text-align:right}
-.out{border-left:1px solid var(--line);padding:30px 32px}
-.out h3{font-size:44px;text-transform:capitalize}
-.out p{margin:8px 0 24px;color:var(--soft)}
-dl{margin:0;display:grid;grid-template-columns:1fr auto;gap:8px 16px}dt{color:var(--soft)}dd{margin:0;font-family:var(--mono);font-size:15px;text-align:right}
+.steps li::before{transition:background .35s}.steps li.on::before{background:linear-gradient(100deg,rgba(112,211,234,.42),rgba(124,240,189,.42))}
 .facts{display:grid;grid-template-columns:repeat(2,1fr);gap:34px 64px;margin-top:40px}
 .facts p{margin:8px 0 0;color:#465a52}
-@media(max-width:860px){.case{grid-template-columns:1fr}.out{border-left:0;border-top:1px solid var(--line)}.facts{grid-template-columns:1fr}.heads{padding:8px 20px}.heads li{grid-template-columns:1fr 48px;gap:10px 16px}.heads span{grid-column:1/-1}.steps{--slant:15.3deg}.steps li{margin-left:calc(var(--i)*18px);width:min(260px,100% - 110px);left:16px}.tabs button{padding:14px 12px;font-size:15px}}
+@media(max-width:860px){.facts{grid-template-columns:1fr}.steps{--slant:15.3deg}.steps li{margin-left:calc(var(--i)*18px);width:min(260px,100% - 110px);left:16px}}
 </style>
 </head>
 <body>
 <header><div class="wrap">
   <a class="brand" href="#top">AI Trading Bot</a>
-  <nav aria-label="Sections"><a href="#demo">Demo</a><a href="#rules">Rules</a><a href="#run">Run it</a></nav>
+  <nav aria-label="Sections"><a href="#week">Watch it</a><a href="#live">Try the AI</a><a href="#rules">Rules</a><a href="#run">Run it</a></nav>
   <a class="btn" href="https://github.com/v-bajpai/ai-trading-bot">View code</a>
 </div></header>
 <main id="top">
@@ -47,18 +31,50 @@ dl{margin:0;display:grid;grid-template-columns:1fr auto;gap:8px 16px}dt{color:va
     <div>
       <h1>Read the <span class="g">mood of the news</span>, then trade</h1>
       <p>This bot scores stock headlines with FinBERT, a language model trained on financial news. If the mood is strong enough, it places a trade with fake money.</p>
-      <div class="row"><a class="btn" href="#demo">See the demo</a><a class="btn line" href="#run">Run it yourself</a></div>
+      <div class="row"><a class="btn" href="#week">Watch it trade</a><a class="btn line" href="#live">Try the AI</a></div>
     </div>
     <ol class="steps" aria-label="How the bot works">
       <li style="--i:0">Get headlines</li><li style="--i:1">Score with FinBERT</li><li style="--i:2">Average the mood</li><li style="--i:3">Buy, sell, or hold</li><li style="--i:4">Paper order</li>
     </ol>
   </div></div>
 
-  <section id="demo"><div class="wrap">
-    <h2>What FinBERT thinks</h2>
-    <p class="lead" id="note">The companies and headlines are made up. The scores are real FinBERT results, from -1 for bad news to 1 for good news.</p>
-    <div class="tabs" id="tabs" role="group" aria-label="Choose a company"></div>
-    <div class="panel case"><ul class="heads" id="heads"></ul><div class="out" id="out" aria-live="polite"></div></div>
+  <section id="week"><div class="wrap">
+    <h2>A week with the bot</h2>
+    <p class="lead" id="note">The headline scores and decisions are real output from FinBERT and the bot. The companies, headlines, and prices are made up, and the prices are random.</p>
+    <div class="panel dash">
+      <div class="top">
+        <button class="btn" id="play" type="button">Play</button>
+        <button class="btn line" id="fast" type="button" aria-pressed="false">3x speed</button>
+        <label class="scrub"><span id="clock">Day 1, 9:30</span><input id="time" type="range" min="0" max="69" value="0" aria-label="Time in the week"></label>
+        <div class="account"><span>Account value</span><b id="account">$10,000.00</b></div>
+      </div>
+      <div class="tabs" id="tabs" role="group" aria-label="Choose a company"></div>
+      <div class="main">
+        <div class="chart"><svg id="chart" role="img" aria-label="Simulated share price"></svg><div class="tip" id="tip" hidden></div>
+          <p class="key"><span><i class="buy"></i>Bought</span><span><i class="sell"></i>Sold</span><span><i class="held"></i>Holding shares</span></p></div>
+        <div class="mood"><h3>Mood of the news</h3><svg id="gauge" viewBox="0 0 240 142" aria-hidden="true"></svg><b id="mood">0.00</b><p id="decision"></p></div>
+      </div>
+      <div class="lists">
+        <div><h3>Headlines</h3><p class="hint">Green words push the score up. Red words pull it down.</p><ol id="stream" tabindex="0" aria-label="Headlines, newest first"></ol></div>
+        <div><h3>Orders</h3><p class="hint">All with fake money.</p><ol id="orders" tabindex="0" aria-label="Orders, newest first"></ol></div>
+      </div>
+    </div>
+  </div></section>
+
+  <section id="live"><div class="wrap">
+    <h2>Now you <span class="g">write the headline</span></h2>
+    <p class="lead">FinBERT can run right here in your browser. What you type stays on your device.</p>
+    <div class="panel try">
+      <form id="form">
+        <label for="text">Your headline</label>
+        <textarea id="text" rows="2" maxlength="160">Bakery chain doubles profit but warns of flour shortage</textarea>
+        <div class="chips" id="chips"></div>
+        <div class="row"><button class="btn" id="go" type="submit">Download the AI and score it</button></div>
+        <p class="hint" id="status" role="status">The first time downloads about 110 MB, so use Wi-Fi.</p>
+        <progress id="progress" max="100" value="0" hidden aria-label="Download progress"></progress>
+      </form>
+      <div class="mood" id="result"><svg id="gauge2" viewBox="0 0 240 142" aria-hidden="true"></svg><b id="score">?</b><p id="words">Your headline's score shows up here.</p></div>
+    </div>
   </div></section>
 
   <section id="rules" class="light"><div class="wrap">
@@ -72,30 +88,15 @@ dl{margin:0;display:grid;grid-template-columns:1fr auto;gap:8px 16px}dt{color:va
   </div></section>
 
   <section id="run"><div class="wrap">
-    <h2>Run the demo yourself</h2>
-    <p class="lead">You don't need an account. The first run downloads the model, about 440 MB.</p>
+    <h2>Run it yourself</h2>
+    <p class="lead">This replays the same week, and you don't need an account. The first run downloads the model, about 440 MB.</p>
     <div class="panel"><pre tabindex="0"><code>git clone https://github.com/v-bajpai/ai-trading-bot
 cd ai-trading-bot
 pip install -r requirements.txt
-python demo.py</code></pre></div>
+python simulate.py</code></pre></div>
   </div></section>
 </main>
 <footer><div class="wrap"><span>Built by <a href="https://v-bajpai.github.io">Vedika Bajpai</a>. A learning project, not financial advice.</span></div></footer>
-<script>
-const $=id=>document.getElementById(id),el=(t,text,c)=>{const e=document.createElement(t);if(text!=null)e.textContent=text;if(c)e.className=c;return e};
-const sign=x=>(x>0?"+":"")+x.toFixed(2),usd=x=>"$"+x.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
-fetch("results.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
-  const show=i=>{const e=d.examples[i],q=e.decision;
-    [...$("tabs").children].forEach((b,k)=>b.setAttribute("aria-pressed",k===i));
-    $("heads").replaceChildren(...e.headlines.map(h=>{const li=el("li"),bar=el("div",null,"bar"),f=el("i",null,h.score<0?"neg":"");
-      f.style.width=Math.abs(h.score)*50+"%";f.style.left=(h.score<0?50+h.score*50:50)+"%";bar.append(f);bar.setAttribute("aria-hidden","true");
-      li.append(el("span",h.text),bar,el("b",sign(h.score)));return li}));
-    const dl=el("dl"),rows=[["Average mood",sign(q.mood)],["Share price",usd(e.price)],["Already holding",e.holding?"Yes":"No"]];
-    if(q.action==="buy")rows.push(["Shares",q.shares],["Sell if it drops to",usd(q.stop_price)],["Sell if it rises to",usd(q.profit_price)]);
-    rows.forEach(([k,v])=>dl.append(el("dt",k),el("dd",v)));
-    $("out").replaceChildren(el("h3",q.action,"g"),el("p",q.reason[0].toUpperCase()+q.reason.slice(1)+"."),dl)};
-  d.examples.forEach((e,i)=>{const b=el("button",e.company);b.type="button";b.onclick=()=>show(i);$("tabs").append(b)});show(0);
-}).catch(()=>{$("note").textContent="The results didn't load. Refresh the page to try again."});
-</script>
+<script type="module" src="app.js"></script>
 </body>
 </html>

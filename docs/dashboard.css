@@ -1,0 +1,32 @@
+.dash{overflow:hidden}.dash h3,.dash .mood h3{font-size:17px}
+.top{display:flex;align-items:center;gap:12px;padding:16px 20px}
+.scrub{flex:1;display:flex;align-items:center;gap:16px;margin-left:10px}
+.scrub span{font:14px var(--mono);width:104px;white-space:nowrap}.scrub input{flex:1;min-width:60px;accent-color:var(--mint)}
+.account{text-align:right;min-width:150px}.account span{display:block;font-size:13px;color:var(--soft);line-height:1.3}.account b{font-weight:500;font-size:22px;letter-spacing:-.02em;line-height:1.2;font-variant-numeric:tabular-nums}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--line)}
+.tabs button{font:inherit;color:inherit;background:none;border:0;padding:13px 20px;display:flex;justify-content:space-between;gap:8px;text-align:left;cursor:pointer}
+.tabs button+button{border-left:1px solid var(--line)}.tabs button:hover{background:#10211b}.tabs [aria-pressed=true]{background:#f3f6f5!important;color:#0c1a15}
+.tabs button:focus-visible{outline-offset:-4px}.tabs span:last-child{font-family:var(--mono);font-size:14px;align-self:center}
+.main{display:grid;grid-template-columns:1fr 300px;border-bottom:1px solid var(--line)}
+.chart{position:relative;padding:18px 20px 14px;min-width:0}.chart svg{display:block;width:100%;height:290px}
+.chart text{fill:var(--soft);font:12px var(--mono)}.chart .grid{stroke:rgba(157,179,170,.14)}.chart .line{fill:none;stroke:var(--blue);stroke-width:2;stroke-linejoin:round}
+.held{fill:rgba(124,240,189,.1)}.buy{fill:#12a874}.sell{fill:#e8624a}.mark{stroke:var(--panel);stroke-width:2}.cross{stroke:var(--soft);stroke-dasharray:3 4}
+.tip{position:absolute;top:26px;background:#14261f;border:1px solid var(--line);border-radius:8px;padding:8px 12px;font:13px/1.5 var(--mono);pointer-events:none;white-space:nowrap}
+.key{display:flex;flex-wrap:wrap;gap:4px 22px;margin:8px 0 0;font-size:13px;color:var(--soft)}.key i{display:inline-block;width:12px;height:11px;margin-right:8px}
+.key .buy{background:#12a874;clip-path:polygon(50% 0,100% 100%,0 100%)}.key .sell{background:#e8624a;clip-path:polygon(0 0,100% 0,50% 100%)}.key .held{background:rgba(124,240,189,.25)}
+.mood{border-left:1px solid var(--line);padding:20px 26px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.mood svg{width:100%;max-width:240px;margin-top:8px;overflow:visible}.mood b{font-size:36px;font-weight:400;letter-spacing:-.03em;line-height:1.1}.mood p{margin:6px 0 0;color:var(--soft);min-height:3.2em}
+.mood text{fill:var(--soft);font:11px var(--mono)}.needle{transform-origin:120px 122px;transition:transform .7s cubic-bezier(.3,1.5,.5,1)}
+.lists{display:grid;grid-template-columns:1.55fr 1fr}.lists>div{padding:20px;min-width:0}.lists>div+div{border-left:1px solid var(--line)}
+.hint{color:var(--soft);font-size:14px;margin:4px 0 0}
+.lists ol{list-style:none;margin:12px 0 0;padding:0;height:272px;overflow:auto}
+.lists li{display:grid;grid-template-columns:1fr auto;gap:2px 16px;padding:11px 8px 11px 0;border-top:1px solid var(--line);font-size:15px}
+.lists li b{font:14px/1.7 var(--mono)}.lists li small{color:var(--soft);font-size:13px;grid-column:1/-1}
+.lists li.new{animation:in .5s ease-out}@keyframes in{from{opacity:0;transform:translateY(-14px)}}
+mark{color:var(--text);border-radius:4px;padding:1px 3px;margin:0 -1px}
+.try{display:grid;grid-template-columns:1fr 340px}.try form{padding:28px}.try label{font-size:14px;color:var(--soft)}
+.try textarea{display:block;width:100%;resize:vertical;margin:8px 0 14px;background:#050b09;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:14px;font:20px/1.4 var(--font);letter-spacing:-.01em}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}.chips button{font:14px var(--font);color:var(--soft);background:none;border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer;text-align:left}.chips button:hover{color:var(--text);background:#10211b}
+progress{width:100%;height:8px;margin-top:12px;accent-color:var(--mint)}
+@media(max-width:860px){.main,.lists,.try{grid-template-columns:minmax(0,1fr)}.mood{border-left:0;border-top:1px solid var(--line)}.lists>div+div{border-left:0;border-top:1px solid var(--line)}.top{flex-wrap:wrap}.account{margin-left:auto;min-width:0}.scrub{order:3;flex:1 0 100%;margin:0}.tabs button{flex-direction:column;padding:12px;gap:2px;font-size:14px;line-height:1.3}.tabs span:last-child{align-self:auto;margin-top:auto}.chart{padding-inline:12px}.chart svg{height:230px}.lists ol{height:230px}.try form{padding:20px}}
+@media(prefers-reduced-motion:reduce){.needle{transition:none}.lists li.new{animation:none}}
